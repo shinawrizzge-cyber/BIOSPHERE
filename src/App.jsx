@@ -1098,32 +1098,50 @@ function App() {
           </div>
         </section>
 
-        <section className="section news-section">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">{t.newsEyebrow}</div>
-              <h2>{t.news}</h2>
-              <p>{t.newsSub}</p>
-            </div>
-            <span className="section-index">{t.newsIndex}</span>
+<section className="section news-section">
+  <div className="section-head">
+    <div>
+      <div className="eyebrow">05 / FIELD NOTES</div>
+      <h2>{t.news}</h2>
+      <p>{t.newsSub}</p>
+    </div>
+    <span className="section-index">LATEST / 2026</span>
+  </div>
+
+  <div className="news-grid">
+    {newsItems.map((item) => {
+      const Icon = item.icon;
+
+      return (
+        <article
+          key={item.title}
+          className="news-card"
+          onClick={() => setModal(item)}
+        >
+          <div className="news-art">
+            <img
+              src={item.image}
+              alt={item.title}
+              loading="lazy"
+            />
+            <span className="news-badge" aria-hidden="true">
+              <Icon size={18} />
+            </span>
           </div>
-          <div className="news-grid">
-            {localizedNews.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article key={item.id} onClick={() => setModalRef({ kind: "news", id: item.id })} style={{ cursor: "pointer" }}>
-                  <div className="news-art">
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                    <span className="news-badge"><Icon size={18} /></span>
-                  </div>
-                  <span>{item.tag} · {item.date}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </article>
-              );
-            })}
+
+          <div className="news-content">
+            <span className="news-meta">
+              {item.tag} · {item.date}
+            </span>
+
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
           </div>
-        </section>
+        </article>
+      );
+    })}
+  </div>
+</section>
 
         <section className="cta">
           <div className="eyebrow">{t.ctaEyebrow}</div>
