@@ -1111,7 +1111,7 @@ function App() {
   <div className="news-grid">
    {newsItems.map((item) => {
   const Icon = item.icon;
-  const content = item.translations[language] || item.translations.en;
+  const content = item.translations[lang] || item.translations.en;
 
   return (
     <article
