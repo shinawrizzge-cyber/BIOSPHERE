@@ -1109,37 +1109,44 @@ function App() {
   </div>
 
   <div className="news-grid">
-    {newsItems.map((item) => {
-      const Icon = item.icon;
+   {newsItems.map((item) => {
+  const Icon = item.icon;
+  const content = item.translations[language] || item.translations.en;
 
-      return (
-        <article
-          key={item.title}
-          className="news-card"
-          onClick={() => setModal(item)}
-        >
-          <div className="news-art">
-            <img
-              src={item.image}
-              alt={item.title}
-              loading="lazy"
-            />
-            <span className="news-badge" aria-hidden="true">
-              <Icon size={18} />
-            </span>
-          </div>
+  return (
+    <article
+      key={item.id}
+      className="news-card"
+      onClick={() => setModal({
+        ...item,
+        ...content,
+        title: content.title,
+        desc: content.desc,
+        body: content.body
+      })}
+    >
+      <div className="news-art">
+        <img
+          src={item.image}
+          alt={content.title}
+          loading="lazy"
+        />
+        <span className="news-badge" aria-hidden="true">
+          <Icon size={18} />
+        </span>
+      </div>
 
-          <div className="news-content">
-            <span className="news-meta">
-              {item.tag} · {item.date}
-            </span>
+      <div className="news-content">
+        <span className="news-meta">
+          {content.tag} · {content.date}
+        </span>
 
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </div>
-        </article>
-      );
-    })}
+        <h3>{content.title}</h3>
+        <p>{content.desc}</p>
+      </div>
+    </article>
+  );
+})}
   </div>
 </section>
 
