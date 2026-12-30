@@ -84,17 +84,36 @@
 
 .news-badge {
   position: absolute;
-  z-index: 2;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
+  z-index: 5;
+  top: 16px;
+  right: 16px;
+
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   border-radius: 50%;
-  background: rgba(6, 20, 19, 0.82);
-  border: 1px solid rgba(160, 199, 205, 0.28);
-  color: var(--accent);
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background: rgba(6, 20, 19, 0.92);
+  border: 1px solid rgba(142, 232, 210, 0.4);
+  color: #8ee8d2;
+}
+
+.news-badge svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  max-width: 19px;
+  max-height: 19px;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .news-content {
@@ -263,4 +282,14 @@
     margin: 0 !important;
     padding: 20px !important;
   }
+}
+.news-art {
+  overflow: hidden;
+}
+
+.news-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
